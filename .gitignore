@@ -1,1 +1,8 @@
 Data2026pw/
+build/
+dist/
+*.spec
+
+build/
+dist/
+*.spec
