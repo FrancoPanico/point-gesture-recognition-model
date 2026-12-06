@@ -277,7 +277,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Rilevamento offline di gesti di pointing da file keypoints Kinect."
     )
-    parser.add_argument("keypoints_txt", type=str, help="Percorso al file keypoints.txt")
+    parser.add_argument(
+        "keypoints_txt",
+        type=str,
+        nargs="?",
+        default=None,
+        help="Percorso al file keypoints.txt (se omesso apre la finestra di selezione file)",
+    )
     parser.add_argument(
         "-o", "--output", type=str, default="predictions.csv", help="File CSV di output"
     )
@@ -301,10 +307,36 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    run_inference(
-        args.keypoints_txt,
-        args.output,
-        tau=args.tau,
-        min_drop=args.min_drop,
-        min_windows=args.min_windows,
-    )
+    interactive = args.keypoints_txt is None
+    if interactive:
+        import tkinter as tk
+        from tkinter import filedialog
+
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        selected = filedialog.askopenfilename(
+            title="Seleziona il file keypoints.txt",
+            filetypes=[("Keypoints text files", "*.txt"), ("All files", "*.*")],
+        )
+        root.destroy()
+        if not selected:
+            print("Nessun file selezionato. Uscita.")
+            sys.exit(0)
+        args.keypoints_txt = selected
+        if args.output == "predictions.csv":
+            args.output = os.path.join(os.path.dirname(selected), "predictions.csv")
+
+    try:
+        run_inference(
+            args.keypoints_txt,
+            args.output,
+            tau=args.tau,
+            min_drop=args.min_drop,
+            min_windows=args.min_windows,
+        )
+    except Exception as exc:
+        print(f"Errore durante l'elaborazione: {exc}")
+    finally:
+        if interactive:
+            input("\nPremi Invio per chiudere...")
