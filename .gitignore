@@ -9,3 +9,80 @@ dist/
 
 .venv/
 __pycache__/
+
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+
+# =========================
+# Ambienti virtuali
+# =========================
+venv/
+.venv/
+env/
+.conda/
+gesti/
+llm-level2/
+
+# =========================
+# Credenziali e dati sensibili
+# =========================
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+*.pem
+*.key
+
+# =========================
+# Dataset
+# =========================
+data/
+dataset/
+datasets/
+Data2026pw/
+videos/
+raw_data/
+annotations/
+
+# =========================
+# Video
+# =========================
+*.avi
+*.mp4
+*.mov
+
+# =========================
+# Risultati sperimentali
+# =========================
+results/
+risultati/
+risultati_*/
+outputs/
+logs/
+*.log
+
+# =========================
+# Modelli addestrati
+# =========================
+checkpoints/
+weights/
+*.pt
+*.pth
+*.h5
+*.onnx
+*.safetensors
+
+# =========================
+# File temporanei e macOS
+# =========================
+.DS_Store
+.idea/
+*.tmp
